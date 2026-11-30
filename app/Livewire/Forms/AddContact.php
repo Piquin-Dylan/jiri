@@ -20,7 +20,7 @@ class AddContact extends Form
 
         $sync = collect($this->status)
             ->filter()
-            ->map(fn ($role) => ['role' => $role, 'token' => Str::random(64)]);
+            ->map(fn ($role) => ['role' => $role]);
 
         $this->jiri->contacts()->syncWithoutDetaching($sync);
 

@@ -38,7 +38,7 @@ class EvaluatorsEmail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.forgot-password',
+            view: 'mail.access_to_jiri',
         );
     }
 
