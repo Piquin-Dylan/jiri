@@ -12,7 +12,7 @@ class CreateContact extends Form
     #[Validate('required')]
     public $name = '';
 
-    #[Validate('required')]
+    #[Validate('required|email')]
     public $email = '';
 
     #[Validate('required')]

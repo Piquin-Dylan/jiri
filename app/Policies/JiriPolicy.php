@@ -10,21 +10,19 @@ class JiriPolicy
 
 
 
-    public function create(User $user,Jiri $jiri)
+    public function create()
     {
-        return $user->id === $jiri->user_id;
+        return true;
     }
 
     public function update(User $user, Jiri $jiri)
     {
         return $user->id === $jiri->user_id;
-
     }
 
     public function delete(User $user, Jiri $jiri)
     {
         return $user->id === $jiri->user_id;
-
     }
 
 }

@@ -37,7 +37,7 @@ new class extends Component {
         <x-modal name="contact">
             <x-slot:empty_content>
                 <x-empty-state
-                    action="Créer un Contact" open-event="open-contact"></x-empty-state>
+                    action="Créer un Contact" open-event="open-contact" :can-create="true"></x-empty-state>
             </x-slot:empty_content>
             <livewire:livewire.form.create_contact></livewire:livewire.form.create_contact>
         </x-modal>

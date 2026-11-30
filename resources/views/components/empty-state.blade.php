@@ -3,7 +3,8 @@
     'information'=>"",
     'action'=>"",
     'openEvent'=>'',
-    'jiri'=>null
+    'jiri'=>null,
+    'canCreate'=>false
 ])
 
 <div class="flex justify-between gap-4 mt-6 mb-6">
@@ -13,11 +14,11 @@
         {{$information}}
     </span>
 
-    @can('update', $jiri)
+    @if($jiri ? auth()->user()?->can('update', $jiri) : $canCreate)
         <x-button
             x-on:click="$dispatch('{{ $openEvent }}')"
             type="button"
             name="{{$action}}">
         </x-button>
-    @endcan
+    @endif
 </div>

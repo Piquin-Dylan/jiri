@@ -32,7 +32,7 @@ new class extends Component {
         <x-modal name="project">
             <x-slot:empty_content>
                 <x-empty-state
-                    action="Créer un Projet" open-event="open-project"></x-empty-state>
+                    action="Créer un Projet" open-event="open-project" :can-create="true"></x-empty-state>
             </x-slot:empty_content>
             <livewire:livewire.form.create_project></livewire:livewire.form.create_project>
         </x-modal>

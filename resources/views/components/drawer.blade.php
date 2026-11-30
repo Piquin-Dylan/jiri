@@ -4,7 +4,7 @@
     'showButton' => true,
 ])
 
-<div class="mt-12 grid px-8"
+<div class="mt-4 grid "
     x-data="{ open: false }"
     @keydown.escape.window="open = false"
 

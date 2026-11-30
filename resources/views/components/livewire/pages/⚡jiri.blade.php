@@ -51,7 +51,7 @@ new class extends Component {
         <x-modal name="jiris">
             <x-slot:empty_content>
                 <x-empty-state
-                    action="Créer un Jiri" open-event="open-jiris"></x-empty-state>
+                    action="Créer un Jiri" open-event="open-jiris" :can-create="true"></x-empty-state>
             </x-slot:empty_content>
             <livewire:livewire.form.create_jiri></livewire:livewire.form.create_jiri>
         </x-modal>

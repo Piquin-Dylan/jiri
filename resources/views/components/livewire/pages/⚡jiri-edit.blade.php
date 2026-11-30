@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Jiri;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -15,7 +16,6 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public string $filter = 'evaluators';
 
-
     public $contact;
     public $evaluator;
 
@@ -27,6 +27,8 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public function mount($jiri = null, $token = null)
     {
+
+
         if ($token) {
             $this->jiri = Jiri::whereHas('evaluators', function ($query) use ($token) {
                 $query->where('contact_jiri.token', $token);
@@ -40,6 +42,24 @@ new #[Title('Jiri-edit')] class extends Component {
         } else {
             $this->jiri = Jiri::findOrFail($jiri);
         }
+    }
+
+    #[Computed]
+    public function evaluatorCount()
+    {
+        return $this->jiri->evaluators()->count();
+    }
+
+    #[Computed]
+    public function evaluatedCount()
+    {
+        return $this->jiri->evaluated()->count();
+    }
+
+    #[Computed]
+    public function hasParticipants()
+    {
+        return ($this->evaluatorCount + $this->evaluatedCount) > 0;
     }
 
 
@@ -69,7 +89,7 @@ new #[Title('Jiri-edit')] class extends Component {
         return $this->jiri->evaluators;
     }
 
-    public function sentMail()
+    public function sentMail(): void
     {
 
         $jiri = $this->jiri;
@@ -83,98 +103,68 @@ new #[Title('Jiri-edit')] class extends Component {
 ?>
 
 <div>
-
     <div class="flex justify-between mr-4 mb-8">
-        <h2 class="title">{{$jiri->name_project}}</h2>
-        @can('update', $jiri)
-            <x-modal name="start">
-                <x-slot:empty_content>
-                    <x-empty-state
-                        action="Démarrer le jiri" open-event="open-start"></x-empty-state>
-                </x-slot:empty_content>
-                @foreach($this->evaluators as $e)
-                    <x-contact-card
-                        name="{{$e->name}}"
-                        email="{{$e->email}}">
-                    </x-contact-card>
-                @endforeach
+        <h2 class="title">{{ $jiri->name_project }}</h2>
 
-                <x-button wire:click="sentMail()" name="Envoyer le mail"></x-button>
-            </x-modal>
-            <span class="title">{{$jiri->date_jiri}} - {{$jiri->hours_start}} - {{$jiri->hours_end}}</span>
-        @endcan
+        <x-modal name="start">
+            <x-slot:empty_content>
+                <x-empty-state action="Démarrer le jiri" open-event="open-start" :jiri="$jiri"/>
+            </x-slot:empty_content>
+
+            @foreach($this->evaluators as $e)
+                <x-contact-card name="{{ $e->name }}" email="{{ $e->email }}"/>
+            @endforeach
+
+            <x-button wire:click="sentMail()" name="Envoyer le mail"/>
+        </x-modal>
+
+        <span class="title">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
     </div>
+    
+    <x-modal name="project">
+        <x-slot:empty_content>
+            <x-empty-state title="Listes des projets du jiri"
+                           :information="$this->projects->isEmpty() ? 'Aucun projet pour le moment est associé au jiri' : null"
+                           action="Ajouter un Projet"
+                           open-event="open-project"
+                           :jiri="$jiri"/>
+        </x-slot:empty_content>
+        <livewire:livewire.form.add_project :jiri="$jiri"/>
+    </x-modal>
 
-    @if($this->projects->isEmpty())
+    <x-search-bar wire:model.live="search_project" placeHolder="Rechercher un projet"/>
 
-        <x-modal name="project">
-            <x-slot:empty_content>
-                <x-empty-state title="Listes des projets du jiri"
-                               information="Aucun projet pour le moment est associé au jiri"
-                               action="Ajouter un Projet"
-                               open-event="open-project"
-                               :jiri="$jiri"
-                >
-
-                </x-empty-state>
-            </x-slot:empty_content>
-            <livewire:livewire.form.add_project :jiri="$jiri"></livewire:livewire.form.add_project>
-        </x-modal>
-    @else
-        <x-modal name="project">
-            <x-slot:empty_content>
-                <x-empty-state title="Listes des projets du jiri"
-                               action="Ajouter un Projet" open-event="open-project"></x-empty-state>
-            </x-slot:empty_content>
-            <livewire:livewire.form.add_project :jiri="$jiri"></livewire:livewire.form.add_project>
-        </x-modal>
-
-    @endif
-    <x-search-bar wire:model.live="search_project" placeHolder="Rechercher un projet"></x-search-bar>
     <div class="md:flex md:justify-between mb-16">
-
         @foreach($this->projects as $p)
-            <x-project-card title="{{$p->name_project}}"
-                            content="{{$p->description}}"></x-project-card>
+            <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}"/>
         @endforeach
     </div>
 
-    @if($this->contacts->isEmpty())
-
-        <x-modal name="contact">
-            <x-slot:empty_content>
-                <x-empty-state title="Listes des contacts du jiri"
-                               information="Aucun contacts pour le moment est associé au jiri"
-                               action="Ajouter un Contact" open-event="open-contact"
-                               :jiri="$jiri"
-                ></x-empty-state>
-            </x-slot:empty_content>
-            <livewire:livewire.form.add_contact :jiri="$jiri"></livewire:livewire.form.add_contact>
-        </x-modal>
-    @else
-        <x-modal name="contact">
-            <x-slot:empty_content>
-                <x-empty-state title="Listes des contacts du jiri"
-                               action="Ajouter un Contact" open-event="open-contact"></x-empty-state>
-            </x-slot:empty_content>
-            <livewire:livewire.form.add_contact :jiri="$jiri"></livewire:livewire.form.add_contact>
-        </x-modal>
-    @endif
-    <x-search-bar wire:model.live="search_contact" placeHolder="Rechercher un contact"></x-search-bar>
+    <x-modal name="contact">
+        <x-slot:empty_content>
+            <x-empty-state title="Listes des participants du jiri"
+                           :information="! $this->hasParticipants ? 'Aucun participant pour le moment est associé au jiri' : null"
+                           action="Ajouter un Participant"
+                           open-event="open-contact"
+                           :jiri="$jiri"/>
+        </x-slot:empty_content>
+        <livewire:livewire.form.add_contact :jiri="$jiri"/>
+    </x-modal>
 
 
-    @if($this->contacts->isNotEmpty())
-        <x-change_color_button :options="['evaluators' => 'Evaluators', 'evaluated' => 'Students']"/>
+    <x-search-bar wire:model.live="search_contact" placeHolder="Rechercher un participant"/>
+
+    @if($this->hasParticipants)
+        <x-change_color_button
+            :counts="['evaluators' => $this->evaluatorCount, 'evaluated' => $this->evaluatedCount]"
+            :options="['evaluators' => 'Evaluators', 'evaluated' => 'Students']"/>
     @endif
 
     @foreach($this->contacts as $c)
-        <x-contact-card href="{{route('jiri-student',[
-'jiri'=>$this->jiri->id,
-'student' => $c->id])}}"
-                        role="{{$c->pivot->role}}"
-                        name="{{$c->name}}"
-                        email="{{$c->email}}"
-                        delete="deleteContact('{{$c->id}}')">
-        </x-contact-card>
+        <x-contact-card href="{{ route('jiri-student', ['jiri' => $jiri->id, 'student' => $c->id]) }}"
+                        role="{{ $c->pivot->role }}"
+                        name="{{ $c->name }}"
+                        email="{{ $c->email }}"
+                        delete="deleteContact('{{ $c->id }}')"/>
     @endforeach
 </div>

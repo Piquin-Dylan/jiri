@@ -52,16 +52,12 @@ new class extends Component {
 ?>
 
 <div>
-    <x-drawer event="Créer un contact"
-              openEvent="data-created"
-              :showButton="true">
-        <livewire:livewire.form.create_contact></livewire:livewire.form.create_contact>
-    </x-drawer>
+
 
     <form class="form" wire:submit.prevent="save">
-        <x-form.title_subtitle title="Ajouter des contacts"
-                               subtitle="Ajouter des contacts a votre jiri"></x-form.title_subtitle>
-        <x-search-bar wire:model.live="query" class="mt-6 mb-6" placeHolder="Rechercher un contact"></x-search-bar>
+        <x-form.title_subtitle title="Ajouter des participants"
+                               subtitle="Ajouter des participants a votre jiri"></x-form.title_subtitle>
+        <x-search-bar wire:model.live="query" class="mt-6 mb-6" placeHolder="Rechercher un participants"></x-search-bar>
 
         @foreach($this->contacts as $contact)
             <div class="flex row justify-between mb-6">
@@ -87,7 +83,17 @@ new class extends Component {
         @endforeach
 
         <div class="grid mt-4">
-            <x-button name="Ajouter le contact"></x-button>
+            <x-button name="Ajouter les participants"></x-button>
         </div>
+        <div class="flex items-center gap-4 my-4">
+            <div class="flex-1 border-t border-gray-300"></div>
+            <span class="text-sm text-gray-500 uppercase">ou</span>
+            <div class="flex-1 border-t border-gray-300"></div>
+        </div>
+        <x-drawer event="Créer un participants"
+                  openEvent="data-created"
+                  :showButton="true">
+            <livewire:livewire.form.create_contact></livewire:livewire.form.create_contact>
+        </x-drawer>
     </form>
 </div>
