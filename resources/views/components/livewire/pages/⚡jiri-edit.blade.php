@@ -92,10 +92,20 @@ new #[Title('Jiri-edit')] class extends Component {
     public function sentMail(): void
     {
 
+
         $jiri = $this->jiri;
 
         foreach ($this->evaluators as $evaluator) {
-            \Illuminate\Support\Facades\Mail::to($evaluator->email)
+
+            DB::table('contact_jiri')->where('contact_id', $evaluator->id)->update([
+                'token' => Str::random(64)
+            ]);
+
+            /*   $this->jiri->contacts()->where('contact_id', $evaluator->id)->update([
+                   'token' => Str::random(64)
+               ]);*/
+
+            Mail::to($evaluator->email)
                 ->send(new \App\Mail\EvaluatorsEmail($evaluator, $jiri));
         }
     }

@@ -17,6 +17,7 @@ class Contact extends Model
         'email',
         'photo',
         'user_id',
+        'token',
     ];
 
     public function jiris(): BelongsToMany
