@@ -120,7 +120,7 @@ new #[Title('Jiri-edit')] class extends Component {
 
         <span class="title">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
     </div>
-    
+
     <x-modal name="project">
         <x-slot:empty_content>
             <x-empty-state title="Listes des projets du jiri"
@@ -151,8 +151,15 @@ new #[Title('Jiri-edit')] class extends Component {
         <livewire:livewire.form.add_contact :jiri="$jiri"/>
     </x-modal>
 
-
     <x-search-bar wire:model.live="search_contact" placeHolder="Rechercher un participant"/>
+
+    @if($this->contacts->isEmpty())
+        @if($search_contact)
+            <p class="text-left text-gray-500 mt-4 font-bold">
+                Aucun participant trouvé pour « {{ $search_contact }} ».
+            </p>
+        @endif
+    @endif
 
     @if($this->hasParticipants)
         <x-change_color_button
