@@ -48,15 +48,11 @@ new class extends Component {
 <div>
 
 
-    <x-drawer event="Créer un projet"
-              openEvent="data-created"
-              :showButton="true">
-        <livewire:livewire.form.create_project></livewire:livewire.form.create_project>
-    </x-drawer>
     <form class="form" wire:submit.prevent="save">
         <x-form.title_subtitle title="Ajouter un projet"
                                subtitle="Ajouter des projets a votre jiri"></x-form.title_subtitle>
-        <x-search-bar wire:model.live="search_project" class="mt-6 mb-6" placeHolder="Rechercher un projet"></x-search-bar>
+        <x-search-bar wire:model.live="search_project" class="mt-6 mb-6"
+                      placeHolder="Rechercher un projet"></x-search-bar>
 
         @foreach($this->projects as $project)
             <div class="flex row justify-between mb-6">
@@ -72,5 +68,17 @@ new class extends Component {
         <div class="grid mt-4">
             <x-button name="Ajouter le projet"></x-button>
         </div>
+        <div class="flex items-center gap-4 mt-6">
+            <div class="flex-1 border-t border-gray-300"></div>
+            <span class="text-sm text-gray-500 uppercase">ou</span>
+            <div class="flex-1 border-t border-gray-300"></div>
+        </div>
     </form>
+
+
+    <x-drawer event="Créer un projet"
+              openEvent="data-created"
+              :showButton="true">
+        <livewire:livewire.form.create_project></livewire:livewire.form.create_project>
+    </x-drawer>
 </div>

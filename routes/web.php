@@ -7,8 +7,8 @@ Route::view('/évaluation', 'onboarding.onboarding-2')->name('onboarding-2');
 Route::view('/délibération', 'onboarding.onboarding-3')->name('onboarding-3');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
-Route::livewire('/evaluator/{token}', 'livewire.pages.jiri-edit')->name('jiri-evaluator');
-Route::livewire('/evaluator/{token}/jiri/{jiri}/students/{student}', 'livewire.pages.jiri-student')->name('evaluator-student');
+Route::livewire('/evaluator/{token}', 'livewire.pages.jiri_evaluator')->name('jiri-evaluator');
+Route::livewire('/evaluator/{token}/jiri/{jiri}/students/{student}', 'livewire.pages.student_evaluation')->name('student_evaluation');
 
 
 Route::middleware('auth')->group(function () {

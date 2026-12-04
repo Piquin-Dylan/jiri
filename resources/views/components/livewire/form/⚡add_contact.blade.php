@@ -54,7 +54,7 @@ new class extends Component {
 <div>
 
 
-    <form class="form" wire:submit.prevent="save">
+    <form class="bg-white rounded-2xl w-full p-4 lg:px-8  lg:max-w-2xl" wire:submit.prevent="save">
         <x-form.title_subtitle title="Ajouter des participants"
                                subtitle="Ajouter des participants a votre jiri"></x-form.title_subtitle>
         <x-search-bar wire:model.live="query" class="mt-6 mb-6" placeHolder="Rechercher un participants"></x-search-bar>
@@ -90,10 +90,11 @@ new class extends Component {
             <span class="text-sm text-gray-500 uppercase">ou</span>
             <div class="flex-1 border-t border-gray-300"></div>
         </div>
-        <x-drawer event="Créer un participants"
-                  openEvent="data-created"
-                  :showButton="true">
-            <livewire:livewire.form.create_contact></livewire:livewire.form.create_contact>
-        </x-drawer>
     </form>
+
+    <x-drawer event="Créer un contact"
+              openEvent="data-created"
+              :showButton="true">
+        <livewire:livewire.form.create_contact :jiri-id="$jiri->id"></livewire:livewire.form.create_contact>
+    </x-drawer>
 </div>

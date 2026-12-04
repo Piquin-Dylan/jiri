@@ -10,7 +10,7 @@
 <body>
 <div>
     <h1>Salut les amis</h1>
-    <a href="{{ route('jiri-evaluator', ['token' => $contact->pivot->token])}}">
+    <a href="{{ route('jiri-evaluator', ['token' => $token])}}">
         Accéder au jiri
     </a>
 </div>

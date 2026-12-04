@@ -19,7 +19,7 @@ class EvaluatorsEmail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public Contact $contact, public Jiri $jiri) {}
+    public function __construct(public Contact $contact, public Jiri $jiri, public string $token) {}
 
     /**
      * Get the message envelope.
@@ -39,6 +39,9 @@ class EvaluatorsEmail extends Mailable
     {
         return new Content(
             view: 'mail.access_to_jiri',
+            with: [
+                'token' => $this->token,
+            ]
         );
     }
 
