@@ -4,7 +4,7 @@
     'showButton' => true,
 ])
 
-<div class="mt-4 grid "
+<div class=" grid px-8 mb-4"
     x-data="{ open: false }"
     @keydown.escape.window="open = false"
 
@@ -25,7 +25,6 @@
         x-transition.opacity.duration.150ms
         @click.self="open = false"
         class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
-        style="display:none;"
     >
         <div
             @click.stop

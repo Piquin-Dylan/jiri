@@ -96,17 +96,15 @@ new #[Title('Jiri-edit')] class extends Component {
         $jiri = $this->jiri;
 
         foreach ($this->evaluators as $evaluator) {
+            $token = Str::random(64);
 
             DB::table('contact_jiri')->where('contact_id', $evaluator->id)->update([
-                'token' => Str::random(64)
+                'token' => $token,
             ]);
 
-            /*   $this->jiri->contacts()->where('contact_id', $evaluator->id)->update([
-                   'token' => Str::random(64)
-               ]);*/
 
             Mail::to($evaluator->email)
-                ->send(new \App\Mail\EvaluatorsEmail($evaluator, $jiri));
+                ->send(new \App\Mail\EvaluatorsEmail($evaluator, $jiri, $token));
         }
     }
 };
@@ -185,3 +183,4 @@ new #[Title('Jiri-edit')] class extends Component {
                         delete="deleteContact('{{ $c->id }}')"/>
     @endforeach
 </div>
+
