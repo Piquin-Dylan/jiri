@@ -77,8 +77,7 @@ new class extends Component {
 
 
     <x-drawer event="Créer un projet"
-              openEvent="data-created"
               :showButton="true">
-        <livewire:livewire.form.create_project></livewire:livewire.form.create_project>
+        <livewire:livewire.form.create_project :jiri="$jiri"></livewire:livewire.form.create_project>
     </x-drawer>
 </div>

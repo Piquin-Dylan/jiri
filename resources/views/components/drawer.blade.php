@@ -4,14 +4,15 @@
     'showButton' => true,
 ])
 
-<div class=" grid px-8 mb-4"
-    x-data="{ open: false }"
-    @keydown.escape.window="open = false"
+<div class="grid px-8 mb-4"
+     x-data="{ open: false }"
+     @keydown.escape.window="open = false"
+     @if($openEvent) x-on:{{ $openEvent }}.window="open = true" @endif
+     x-on:close-drawer.window="open = false"
+     x-on:close-project.window="open = false">
 
-    x-on:{{ $openEvent }}.window="open = true"
-    x-on:close-drawer.window="open = false"
->
     @if($showButton)
+
         <button
             type="submit"
             class="btn"

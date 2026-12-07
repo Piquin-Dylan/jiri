@@ -6,7 +6,8 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Jiri-edit')] class extends Component {
+new #[Title('Jiri-edit')] class extends Component
+{
 
 
     public Jiri $jiri;
@@ -14,6 +15,8 @@ new #[Title('Jiri-edit')] class extends Component {
     public $search_contact = "";
     public $search_project = "";
 
+
+    #[\Livewire\Attributes\Url]
     public string $filter = 'evaluators';
 
     public $contact;
@@ -102,7 +105,6 @@ new #[Title('Jiri-edit')] class extends Component {
                 'token' => $token,
             ]);
 
-
             Mail::to($evaluator->email)
                 ->send(new \App\Mail\EvaluatorsEmail($evaluator, $jiri, $token));
         }
@@ -114,7 +116,8 @@ new #[Title('Jiri-edit')] class extends Component {
     <div class="flex  mr-4 mt-6 mb-8">
         <dvi class="flex flex-col gap-2 justify-center">
             <h2 class="title">{{ $jiri->name_project }}</h2>
-            <span class="text-xl font-light flex items-center">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
+            <span
+                class="text-xl font-light flex items-center">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
         </dvi>
         <x-modal name="start">
             <x-slot:empty_content>
@@ -141,7 +144,7 @@ new #[Title('Jiri-edit')] class extends Component {
         <livewire:livewire.form.add_project :jiri="$jiri"/>
     </x-modal>
 
-    <div class="md:flex md:justify-between mb-16">
+    <div class="md:flex md:justify-between mb-16 flex-wrap">
         @foreach($this->projects as $p)
             <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}" link="{{$p->link}}"/>
         @endforeach
