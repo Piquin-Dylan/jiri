@@ -66,7 +66,7 @@ new class extends Component {
 
 
         <div class="grid mt-4">
-            <x-button name="Ajouter le projet"></x-button>
+            <x-button name="Enregistrer le projet au jiri"></x-button>
         </div>
         <div class="flex items-center gap-4 mt-6">
             <div class="flex-1 border-t border-gray-300"></div>

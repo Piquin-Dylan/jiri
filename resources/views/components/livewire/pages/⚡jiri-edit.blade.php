@@ -141,8 +141,6 @@ new #[Title('Jiri-edit')] class extends Component {
         <livewire:livewire.form.add_project :jiri="$jiri"/>
     </x-modal>
 
-    <x-search-bar wire:model.live="search_project" placeHolder="Rechercher un projet"/>
-
     <div class="md:flex md:justify-between mb-16">
         @foreach($this->projects as $p)
             <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}" link="{{$p->link}}"/>
