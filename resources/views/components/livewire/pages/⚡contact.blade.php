@@ -45,6 +45,14 @@ new class extends Component {
 
     <x-search-bar wire:model.live="query" placeHolder="Rechercher un contact"></x-search-bar>
     @if($this->contacts->isEmpty())
+
+        @if($query)
+            <p class="text-left text-gray-500 mt-4 font-bold">
+                Aucun contact trouvé pour « {{ $query }} ».
+            </p>
+        @endif
+    @endif
+    {{--@if($this->contacts->isEmpty())
         <x-modal name="contact">
             <x-slot:empty_content>
                 <x-empty-state information="Aucun Contact pour le moment"
@@ -52,7 +60,7 @@ new class extends Component {
             </x-slot:empty_content>
             <livewire:livewire.form.create_contact></livewire:livewire.form.create_contact>
         </x-modal>
-    @endif
+    @endif--}}
 
     @foreach($this->contacts as $contact)
         <x-contact-card delete="deleteContact('{{$contact->id}}')" name="{{$contact->name}}"

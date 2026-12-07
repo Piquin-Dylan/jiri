@@ -111,9 +111,11 @@ new #[Title('Jiri-edit')] class extends Component {
 ?>
 
 <div>
-    <div class="flex justify-between mr-4 mb-8">
-        <h2 class="title">{{ $jiri->name_project }}</h2>
-
+    <div class="flex  mr-4 mt-6 mb-8">
+        <dvi class="flex flex-col gap-2 justify-center">
+            <h2 class="title">{{ $jiri->name_project }}</h2>
+            <span class="text-xl font-light flex items-center">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
+        </dvi>
         <x-modal name="start">
             <x-slot:empty_content>
                 <x-empty-state action="Démarrer le jiri" open-event="open-start" :jiri="$jiri"/>
@@ -126,7 +128,6 @@ new #[Title('Jiri-edit')] class extends Component {
             <x-button wire:click="sentMail()" name="Envoyer le mail"/>
         </x-modal>
 
-        <span class="title">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
     </div>
 
     <x-modal name="project">
@@ -144,7 +145,7 @@ new #[Title('Jiri-edit')] class extends Component {
 
     <div class="md:flex md:justify-between mb-16">
         @foreach($this->projects as $p)
-            <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}"/>
+            <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}" link="{{$p->link}}"/>
         @endforeach
     </div>
 

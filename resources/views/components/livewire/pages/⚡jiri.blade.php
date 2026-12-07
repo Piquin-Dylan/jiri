@@ -9,6 +9,7 @@ new class extends Component {
 
     public $query = "";
 
+    #[\Livewire\Attributes\Url]
     public JiriFilter $filter = JiriFilter::all;
 
 
@@ -59,14 +60,23 @@ new class extends Component {
 
     <x-search-bar wire:model.live="query" placeHolder="Rechercher un jiri"></x-search-bar>
     @if($this->jiris->isEmpty())
-        <x-modal name="jiris">
-            <x-slot:empty_content>
-                <x-empty-state information="Aucun jiris pour le moment"
-                               action="Créer un jiri" open-event="open-project"></x-empty-state>
-            </x-slot:empty_content>
-            <livewire:livewire.form.create_jiri></livewire:livewire.form.create_jiri>
-        </x-modal>
+
+        @if($query)
+            <p class="text-left text-gray-500 mt-4 font-bold">
+                Aucun contact trouvé pour « {{ $query }} ».
+            </p>
+        @endif
     @endif
+
+    {{-- @if($this->jiris->isEmpty())
+         <x-modal name="jiris">
+             <x-slot:empty_content>
+                 <x-empty-state information="Aucun jiris pour le moment"
+                                action="Créer un jiri" open-event="open-project"></x-empty-state>
+             </x-slot:empty_content>
+             <livewire:livewire.form.create_jiri></livewire:livewire.form.create_jiri>
+         </x-modal>
+     @endif--}}
 
     <div class="flex justify-between mt-6">
         <x-change_color_button :options="[
@@ -87,5 +97,4 @@ new class extends Component {
                          link="{{route('jiri-edit',$jiri->id)}}"></x-jiri-card>
         @endforeach
     </div>
-
 </div>

@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('jiri_project', function (Blueprint $table) {
             $table->primary(['jiri_id', 'project_id']);
-            $table->foreignUuid('jiri_id')->constrained('jiris');
-            $table->foreignUuid('project_id')->constrained('projects');
+            $table->foreignUuid('jiri_id')->constrained('jiris')->cascadeOnDelete();
+            $table->foreignUuid('project_id')->constrained('projects')->cascadeOnDelete();
         });
     }
 
