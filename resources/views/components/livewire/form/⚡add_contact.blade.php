@@ -95,6 +95,6 @@ new class extends Component {
     <x-drawer event="Créer un contact"
               openEvent="data-created"
               :showButton="true">
-        <livewire:livewire.form.create_contact :jiri-id="$jiri->id"></livewire:livewire.form.create_contact>
+        <livewire:livewire.form.create_contact :jiri-id="$jiri->id" :jiri="$jiri"></livewire:livewire.form.create_contact>
     </x-drawer>
 </div>

@@ -28,6 +28,8 @@ new class extends Component {
     {
         Contact::where('id', $contactId)->delete();
     }
+
+
 };
 ?>
 

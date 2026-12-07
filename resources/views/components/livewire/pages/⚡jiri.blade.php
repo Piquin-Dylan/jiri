@@ -7,6 +7,7 @@ use Livewire\Component;
 
 new class extends Component {
 
+    #[\Livewire\Attributes\Url]
     public $query = "";
 
     #[\Livewire\Attributes\Url]

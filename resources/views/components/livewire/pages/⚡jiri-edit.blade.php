@@ -6,8 +6,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Jiri-edit')] class extends Component
-{
+new #[Title('Jiri-edit')] class extends Component {
 
 
     public Jiri $jiri;
@@ -30,15 +29,6 @@ new #[Title('Jiri-edit')] class extends Component
 
     public function mount($jiri = null, $token = null)
     {
-
-
-        if ($token) {
-            $this->jiri = Jiri::whereHas('evaluators', function ($query) use ($token) {
-                $query->where('contact_jiri.token', $token);
-            })->firstOrFail();
-
-            return;
-        }
 
         if ($jiri instanceof Jiri) {
             $this->jiri = $jiri;
@@ -83,7 +73,12 @@ new #[Title('Jiri-edit')] class extends Component
 
     public function deleteContact($contactId): void
     {
-        $this->jiri->contacts()->detach($contactId);
+        $this->jiri->contacts()->where('id', $contactId)->delete();
+    }
+
+    public function deleteProject($projectId): void
+    {
+        $this->jiri->projects()->where('id', $projectId)->delete();
     }
 
     #[\Livewire\Attributes\Computed]
@@ -120,6 +115,11 @@ new #[Title('Jiri-edit')] class extends Component
                 class="text-xl font-light flex items-center">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
         </dvi>
         <x-modal name="start">
+            <div class="mt-8 mb-6 ml-4">
+                <x-form.title_subtitle title="Envoi d'email aux évaluateurs"
+                                       subtitle="Envoyer un email à tous les évaluateurs en démarrant le jiri"></x-form.title_subtitle>
+            </div>
+
             <x-slot:empty_content>
                 <x-empty-state action="Démarrer le jiri" open-event="open-start" :jiri="$jiri"/>
             </x-slot:empty_content>
@@ -128,7 +128,10 @@ new #[Title('Jiri-edit')] class extends Component
                 <x-contact-card name="{{ $e->name }}" email="{{ $e->email }}"/>
             @endforeach
 
-            <x-button wire:click="sentMail()" name="Envoyer le mail"/>
+            <div class="grid px-6 py-6">
+                <x-button wire:click="sentMail()" name="Envoyer le mail"/>
+
+            </div>
         </x-modal>
 
     </div>
@@ -146,7 +149,8 @@ new #[Title('Jiri-edit')] class extends Component
 
     <div class="md:flex md:justify-between mb-16 flex-wrap">
         @foreach($this->projects as $p)
-            <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}" link="{{$p->link}}"/>
+            <x-project-card title="{{ $p->name_project }}" content="{{ $p->description }}" link="{{$p->link}}"
+                            delete="deleteProject('{{ $p->id }}')"/>
         @endforeach
     </div>
 

@@ -33,6 +33,7 @@ new class extends Component {
     <div class="flex justify-between py-6 pr-4">
         <h2 class=" title flex items-center">Liste des projets</h2>
         <x-modal name="project">
+
             <x-slot:empty_content>
                 <x-empty-state
                     action="Créer un Projet" open-event="open-project" :can-create="true"></x-empty-state>

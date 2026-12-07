@@ -25,6 +25,13 @@ class Jiri extends Model
         'user_id',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'date_jiri' => 'date',
+        ];
+    }
+
     public function projects(): BelongsToMany
     {
         return $this->belongsToMany(Project::class);
