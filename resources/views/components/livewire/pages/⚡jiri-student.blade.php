@@ -17,11 +17,9 @@ new class extends Component {
     public $contact;
 
 
-    public function mount($jiri, $student)
+    public function mount($jiri, $student): void
     {
         $this->jiri = Jiri::findOrFail($jiri);
-
-
         $this->student = Contact::findOrFail($student);
         $this->project = $this->jiri->projects;
         $this->form->contact = $this->student;
@@ -33,6 +31,7 @@ new class extends Component {
                 'selected' => true,
                 'link_website' => $c->pivot->link_website,
                 'link_github' => $c->pivot->link_github,
+                'note' => $c->pivot->note,
             ];
         }
 
@@ -113,8 +112,9 @@ new class extends Component {
 
                     <x-form.input model=""
                                   name="" label="Commentaire pour le {{$p->name_project}}" type="text"></x-form.input>
-                    <x-form.input model=""
-                                  name="" label="Note sur 20 pour le {{$p->name_project}}" type="text"></x-form.input>
+                    <x-form.input model="form.note.{{ $p->id }}.note"
+                                  name="note-{{ $p->id }}" label="Note sur 20 pour le {{$p->name_project}}"
+                                  type="text"></x-form.input>
 
                 @endif
             </div>

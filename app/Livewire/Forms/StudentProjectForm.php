@@ -19,8 +19,8 @@ class StudentProjectForm extends Form
             ->map(fn ($p) => [
                 'link_website' => $p['link_website'],
                 'link_github' => $p['link_github'],
-            ])
-            ->all();
+                'note' => $p['note'],
+            ])->all();
 
         $this->contact->projects()->syncWithoutDetaching($sync);
     }

@@ -56,7 +56,7 @@ new #[Title('Jiri-edit')] class extends Component {
 
     @foreach($this->contacts as $c)
         <x-contact-card
-            href="{{ route('student_evaluation', ['jiri' => $jiri->id, 'student' => $c->id,'token' => $this->jiri ]) }}"
+            href="{{ route('student_e valuation', ['jiri' => $jiri->id, 'student' => $c->id,'token' => $this->jiri ]) }}"
             role="{{ $c->pivot->role }}"
             name="{{ $c->name }}"
             email="{{ $c->email }}"/>
