@@ -8,14 +8,17 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('contact_project', function (Blueprint $table) {
-            $table->primary(['project_id', 'contact_id']);
-            $table->foreignUuid('project_id')->constrained()->cascadeOnDelete();
-            $table->foreignUuid('contact_id')->constrained()->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('jiri_project_id')->constrained('jiri_project')->cascadeOnDelete();
+            $table->foreignUuid('contact_id')->constrained('contacts')->cascadeOnDelete();
             $table->string('link_github')->nullable();
             $table->string('link_website')->nullable();
             $table->integer('note')->nullable();
             $table->string('comment')->nullable();
+
             $table->timestamps();
+
+            $table->unique(['jiri_project_id', 'contact_id']);
         });
     }
 

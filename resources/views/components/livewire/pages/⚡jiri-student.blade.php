@@ -11,27 +11,25 @@ new class extends Component {
 
     public $jiri;
     public $student;
-    public $project;
-
-
-    public $contact;
-
 
     public function mount($jiri, $student): void
     {
         $this->jiri = Jiri::findOrFail($jiri);
         $this->student = Contact::findOrFail($student);
-        $this->project = $this->jiri->projects;
         $this->form->contact = $this->student;
 
-        $this->contact = $this->student->projects;
+        $studentProjectExist = $this->student->jiriProjects->keyBy('id');
 
-        foreach ($this->contact as $c) {
-            $this->form->projects[$c->id] = [
-                'selected' => true,
-                'link_website' => $c->pivot->link_website,
-                'link_github' => $c->pivot->link_github,
-                'note' => $c->pivot->note,
+        foreach ($this->jiri->projects as $p) {
+            $jiriProjectId = $p->pivot->id;
+            $saved = $studentProjectExist->get($jiriProjectId)?->pivot;
+
+            $this->form->projects[$jiriProjectId] = [
+                'selected' => $saved !== null,
+                'link_website' => $saved?->link_website,
+                'link_github' => $saved?->link_github,
+                'note' => $saved?->note,
+                'comment' => $saved?->comment,
             ];
         }
 
@@ -90,32 +88,39 @@ new class extends Component {
 
 
     <form wire:submit="save">
-        @foreach($project as $p)
-            <div class="flex flex-col gap-4 px-6 py-6 mb-6 mt-6 border  border-[#385A87] rounded-2xl">
-                <div class="flex flex-row gap-4 ">
-                    <input class="w-[24px]" wire:model="form.projects.{{ $p->id }}.selected" type="checkbox">
-                    <span class="text-xl font-bold">{{ $p->name_project }}</span>
+        @foreach($jiri->projects as $p)
+            @php($jiriProjectId = $p->pivot->id)
 
+            <div wire:key="jp-{{ $jiriProjectId }}"
+                 class="flex flex-col gap-4 px-6 py-6 mb-6 mt-6 border border-[#385A87] rounded-2xl">
+
+                <div class="flex flex-row gap-4">
+                    <input class="w-[24px]"
+                           wire:model="form.projects.{{ $jiriProjectId }}.selected"
+                           type="checkbox">
+                    <span class="text-xl font-bold">{{ $p->name_project }}</span>
                 </div>
 
-                <x-form.input model="form.projects.{{ $p->id }}.link_website"
-                              name="website-{{ $p->id }}" label="Lien du site" type="text"
+                <x-form.input model="form.projects.{{ $jiriProjectId }}.link_website"
+                              name="website-{{ $jiriProjectId }}"
+                              label="Lien du site" type="text"
                               placeHolder="https://site-client.com"></x-form.input>
 
-                <x-form.input model="form.projects.{{ $p->id }}.link_github"
-                              name="github-{{ $p->id }}" label="Lien du github"
-                              type="text"
+                <x-form.input model="form.projects.{{ $jiriProjectId }}.link_github"
+                              name="github-{{ $jiriProjectId }}"
+                              label="Lien du github" type="text"
                               placeHolder="https://github.com/site-client"></x-form.input>
 
-
                 @if($jiri->date_jiri->isToday())
-
-                    <x-form.input model=""
-                                  name="" label="Commentaire pour le {{$p->name_project}}" type="text"></x-form.input>
-                    <x-form.input model="form.note.{{ $p->id }}.note"
-                                  name="note-{{ $p->id }}" label="Note sur 20 pour le {{$p->name_project}}"
+                    <x-form.input model="form.projects.{{ $jiriProjectId }}.comment"
+                                  name="comment-{{ $jiriProjectId }}"
+                                  label="Commentaire pour le {{ $p->name_project }}"
                                   type="text"></x-form.input>
 
+                    <x-form.input model="form.projects.{{ $jiriProjectId }}.note"
+                                  name="note-{{ $jiriProjectId }}"
+                                  label="Note sur 20 pour le {{ $p->name_project }}"
+                                  type="number"></x-form.input>
                 @endif
             </div>
         @endforeach

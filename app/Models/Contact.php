@@ -30,8 +30,16 @@ class Contact extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function projects(): BelongsToMany
+    /* public function projects(): BelongsToMany
+     {
+         return $this->belongsToMany(Project::class)->withPivot('link_website', 'link_github', 'note');
+     }*/
+
+
+    public function jiriProjects(): BelongsToMany
     {
-        return $this->belongsToMany(Project::class)->withPivot('link_website', 'link_github', 'note');
+        return $this->belongsToMany(
+            JiriProject::class, 'contact_project', 'contact_id', 'jiri_project_id'
+        )->withPivot('link_website', 'link_github', 'note', 'comment')->withTimestamps();
     }
 }
