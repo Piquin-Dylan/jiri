@@ -96,7 +96,8 @@ new class extends Component {
                     <input class="w-[24px]"
                            wire:model="form.projects.{{ $jiriProjectId }}.selected"
                            type="checkbox">
-                    <span class="text-xl font-bold">{{ $p->name_project }}</span>
+                    <span class="text-xl font-bold">{{ $p->name_project }}</span> - <a href="{{$p->link}}">Lien du
+                        cahier des charges {{$p->link}}</a>
                 </div>
 
                 <x-form.input model="form.projects.{{ $jiriProjectId }}.link_website"
