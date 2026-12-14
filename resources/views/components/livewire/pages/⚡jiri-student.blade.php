@@ -91,7 +91,6 @@ new class extends Component {
 
             <div
                 class="flex flex-col gap-4 px-6 py-6 mb-6 mt-6 border border-[#385A87] rounded-2xl">
-
                 <div class="flex flex-row gap-4">
                     <input class="w-[24px]"
                            wire:model="form.projects.{{ $jiriProjectId }}.selected"

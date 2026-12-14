@@ -9,8 +9,9 @@ return new class extends Migration {
     {
         Schema::create('deliberations', function (Blueprint $table) {
             $table->uuid('id');
-            $table->foreignUuid('student_id')->unique()->constrained('contact_jiri','id')->cascadeOnDelete();
+            $table->foreignUuid('student_id')->unique()->constrained('contact_jiri', 'id')->cascadeOnDelete();
             $table->decimal('calculated_score')->nullable();
+            $table->string('comment')->nullable();
             $table->decimal('score_deliberation')->nullable();
             $table->timestamps();
         });
