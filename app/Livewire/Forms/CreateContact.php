@@ -10,8 +10,8 @@ use Livewire\Form;
 
 class CreateContact extends Form
 {
-
     public ?Jiri $jiri = null;
+
     public Contact $contact;
 
     #[Validate('required')]
@@ -24,7 +24,6 @@ class CreateContact extends Form
     public $photo = '';
 
     public $role = '';
-
 
     public function store(): void
     {

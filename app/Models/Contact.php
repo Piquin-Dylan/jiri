@@ -35,7 +35,6 @@ class Contact extends Model
          return $this->belongsToMany(Project::class)->withPivot('link_website', 'link_github', 'note');
      }*/
 
-
     public function jiriProjects(): BelongsToMany
     {
         return $this->belongsToMany(

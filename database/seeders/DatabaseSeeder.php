@@ -22,8 +22,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
         ]);
 
-        $contacts = collect(range(1, 10))->map(fn() => Contact::create([
-            'id' => (string)Str::uuid(),
+        $contacts = collect(range(1, 10))->map(fn () => Contact::create([
+            'id' => (string) Str::uuid(),
             'name' => $faker->name(),
             'email' => $faker->unique()->safeEmail(),
             'user_id' => $user->id,
@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($jirisData as $jiriIndex => $data) {
             $jiri = Jiri::create([
-                'id' => (string)Str::uuid(),
+                'id' => (string) Str::uuid(),
                 'name_project' => $data['name_project'],
                 'description' => $data['description'],
                 'date_jiri' => $data['date_jiri'],
@@ -81,8 +81,8 @@ class DatabaseSeeder extends Seeder
                 'user_id' => $user->id,
             ]);
 
-            $projects = collect($data['projects'])->map(fn($p) => Project::create([
-                'id' => (string)Str::uuid(),
+            $projects = collect($data['projects'])->map(fn ($p) => Project::create([
+                'id' => (string) Str::uuid(),
                 'name_project' => $p[0],
                 'description' => $p[1],
                 'link' => $p[2],
@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
             ]));
 
             DB::table('jiri_project')->insert(
-                $projects->map(fn($p) => [
+                $projects->map(fn ($p) => [
                     'jiri_id' => $jiri->id,
                     'project_id' => $p->id,
                 ])->all()
@@ -117,8 +117,8 @@ class DatabaseSeeder extends Seeder
                     DB::table('contact_project')->insertOrIgnore([
                         'jiri_project_id' => $jiriProjectId,
                         'contact_id' => $contact->id,
-                        'link_github' => 'https://github.com/' . Str::slug($contact->name),
-                        'link_website' => 'https://' . Str::slug($contact->name) . '.example.com',
+                        'link_github' => 'https://github.com/'.Str::slug($contact->name),
+                        'link_website' => 'https://'.Str::slug($contact->name).'.example.com',
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
@@ -128,7 +128,7 @@ class DatabaseSeeder extends Seeder
 
         foreach (range(1, 10) as $i) {
             Contact::create([
-                'id' => (string)Str::uuid(),
+                'id' => (string) Str::uuid(),
                 'name' => $faker->name(),
                 'email' => $faker->unique()->safeEmail(),
                 'user_id' => $user->id,
@@ -150,10 +150,10 @@ class DatabaseSeeder extends Seeder
 
         foreach ($freeProjects as $i => $p) {
             Project::create([
-                'id' => (string)Str::uuid(),
+                'id' => (string) Str::uuid(),
                 'name_project' => $p[0],
                 'description' => $p[1],
-                'link' => 'https://example.com/projet-libre-' . ($i + 1),
+                'link' => 'https://example.com/projet-libre-'.($i + 1),
                 'user_id' => $user->id,
             ]);
         }

@@ -11,6 +11,7 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public $search_contact = "";
 
+    public $token;
 
     public $contact;
     public $evaluator;
@@ -18,6 +19,8 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public function mount($jiri = null, $token = null)
     {
+        $this->token = $token;
+
         if ($token) {
             $this->jiri = Jiri::whereHas('evaluators', function ($query) use ($token) {
                 $query->where('contact_jiri.token', $token);
@@ -56,7 +59,7 @@ new #[Title('Jiri-edit')] class extends Component {
 
     @foreach($this->contacts as $c)
         <x-contact-card
-            href="{{ route('student_evaluation', ['jiri' => $jiri->id, 'student' => $c->id,'token' => $this->jiri ]) }}"
+            href="{{ route('student_evaluation', ['jiri' => $jiri->id, 'student' => $c->id,'token' => $this->token ]) }}"
             role="{{ $c->pivot->role }}"
             name="{{ $c->name }}"
             email="{{ $c->email }}"/>

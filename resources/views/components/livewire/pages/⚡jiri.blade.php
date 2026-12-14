@@ -79,7 +79,7 @@ new class extends Component {
          </x-modal>
      @endif--}}
 
-    <div class="flex justify-between mt-6">
+    <div class="flex justify-between flex-wrap mt-6">
         <x-change_color_button :options="[
     'all' => 'Tous les jiris',
     'current' => 'Aujourd\'hui',
@@ -88,7 +88,7 @@ new class extends Component {
 ]"/>
     </div>
 
-    <div class="flex justify-items-start gap-8 flex-wrap pt-6 pr-4">
+    <div class="flex justify-items-center  gap-8 flex-wrap pt-6 pr-4">
         @foreach($this->jiris as $jiri)
             <x-jiri-card title="{{$jiri->name_project}}"
                          content="{{$jiri->description}} "

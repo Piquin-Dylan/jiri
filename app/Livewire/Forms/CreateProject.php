@@ -10,10 +10,9 @@ use Livewire\Form;
 
 class CreateProject extends Form
 {
-
     public ?Jiri $jiri = null;
-    public Project $project;
 
+    public Project $project;
 
     #[Validate('required')]
     public $name_project = '';

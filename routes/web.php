@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Middleware\EnsureEvaluatorTokenIsValid;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'onboarding.accueil')->name('accueil');
@@ -9,10 +8,8 @@ Route::view('/délibération', 'onboarding.onboarding-3')->name('onboarding-3');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-Route::middleware(EnsureEvaluatorTokenIsValid::class)->group(function () {
-    Route::livewire('/evaluator/{token}', 'livewire.pages.jiri_evaluator')->name('jiri-evaluator');
-    Route::livewire('/evaluator/{token}/jiri/{jiri}/students/{student}', 'livewire.pages.student_evaluation')->name('student_evaluation');
-});
+Route::livewire('/evaluator/{token}', 'livewire.pages.jiri_evaluator')->name('jiri-evaluator');
+Route::livewire('/evaluator/{token}/jiri/{jiri}/students/{student}', 'livewire.pages.student_evaluation')->name('student_evaluation');
 
 Route::middleware('auth')->group(function () {
     Route::livewire('/dashboard', 'livewire.pages.dashboard')->name('dashboard');

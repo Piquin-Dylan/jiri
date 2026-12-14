@@ -7,9 +7,6 @@ use App\Models\User;
 
 class JiriPolicy
 {
-
-
-
     public function create()
     {
         return true;
@@ -24,5 +21,4 @@ class JiriPolicy
     {
         return $user->id === $jiri->user_id;
     }
-
 }

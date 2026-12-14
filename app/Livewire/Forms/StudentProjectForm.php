@@ -13,10 +13,21 @@ class StudentProjectForm extends Form
 
     public function store(): void
     {
-
         $sync = collect($this->projects)
-            ->filter(fn($p) => $p['selected'])
-            ->map(fn($p) => [
+            ->filter(fn ($p) => $p['selected'])
+            ->map(fn ($p) => [
+                'link_website' => $p['link_website'],
+                'link_github' => $p['link_github'],
+            ])->all();
+
+        $this->contact->jiriProjects()->syncWithoutDetaching($sync);
+    }
+
+    public function saveScore(): void
+    {
+        $sync = collect($this->projects)
+            ->filter(fn ($p) => $p['selected'])
+            ->map(fn ($p) => [
                 'link_website' => $p['link_website'],
                 'link_github' => $p['link_github'],
                 'note' => $p['note'],

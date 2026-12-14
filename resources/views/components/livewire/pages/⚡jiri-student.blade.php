@@ -28,8 +28,6 @@ new class extends Component {
                 'selected' => $saved !== null,
                 'link_website' => $saved?->link_website,
                 'link_github' => $saved?->link_github,
-                'note' => $saved?->note,
-                'comment' => $saved?->comment,
             ];
         }
     }
