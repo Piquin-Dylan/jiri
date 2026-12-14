@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('jiri_project', function (Blueprint $table) {
-            $table->uuid('id ');
+            $table->id();
             $table->foreignUuid('jiri_id')->nullable()->constrained('jiris')->cascadeOnDelete();
             $table->foreignUuid('project_id')->nullable()->constrained('projects')->cascadeOnDelete();
             $table->unique(['jiri_id', 'project_id']);

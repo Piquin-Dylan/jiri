@@ -73,12 +73,12 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public function deleteContact($contactId): void
     {
-        $this->jiri->contacts()->where('id', $contactId)->delete();
+        $this->jiri->contacts()->detach($contactId);
     }
 
     public function deleteProject($projectId): void
     {
-        $this->jiri->projects()->where('id', $projectId)->delete();
+        $this->jiri->projects()->detach($projectId);
     }
 
     #[\Livewire\Attributes\Computed]

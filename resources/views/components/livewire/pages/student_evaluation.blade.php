@@ -3,6 +3,7 @@
 use App\Livewire\Forms\StudentProjectForm;
 use App\Models\Contact;
 use App\Models\Jiri;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component {
@@ -15,28 +16,36 @@ new class extends Component {
 
     public $contact;
 
-
-    public function mount($jiri, $student)
+    public function mount($jiri, $student): void
     {
         $this->jiri = Jiri::findOrFail($jiri);
         $this->student = Contact::findOrFail($student);
-        $this->project = $this->student->projects
-            ->whereIn('id', $this->jiri->projects->pluck('id'));
         $this->form->contact = $this->student;
 
-        $this->contact = $this->student->projects;
+        $studentProjectExist = $this->student->jiriProjects->keyBy('id');
 
-        foreach ($this->contact as $c) {
-            $this->form->projects[$c->id] = [
-                'selected' => true,
-                'link_website' => $c->pivot->link_website,
-                'link_github' => $c->pivot->link_github,
+        foreach ($this->projects as $p) {
+            $jiriProjectId = $p->pivot->id;
+            $saved = $studentProjectExist->get($jiriProjectId)?->pivot;
+
+            $this->form->projects[$jiriProjectId] = [
+                'selected' => $saved !== null,
+                'link_website' => $saved?->link_website,
+                'link_github' => $saved?->link_github,
+                'note' => null,
+                'comment' => null,
             ];
         }
-
-
     }
 
+    #[Computed]
+    public function projects()
+    {
+        $studentJiriProjectIds = $this->student->jiriProjects->pluck('id');
+
+        return $this->jiri->projects
+            ->filter(fn($p) => $studentJiriProjectIds->contains($p->pivot->id));
+    }
 
     public function save()
     {
@@ -57,9 +66,7 @@ new class extends Component {
         <span class="text-[18px] font-light">Attribuez une note pour chaques projets ainsi qu'un commentaire</span>
     </div>
 
-
     <div class="flex justify-center">
-
         <div class="w-[250px] rounded-2xl bg-white p-6">
             <label class="block text-large text-center mb-2 font-medium text-gray-700">
                 Note globale pour l'évaluation de {{ $student->name }}
@@ -80,39 +87,43 @@ new class extends Component {
         </div>
     </div>
 
+    <x-form.input model="" name="" label="Commentaire globale pour l'évaluation de  {{$student->name}}"
+                  type="text"></x-form.input>
 
-    <x-form.input model=""
-                  name="" label="Commentaire globale pour l'évaluation de  {{$student->name}}" type="text"
-    ></x-form.input>
+    @forelse($this->projects as $p)
+        @php($jiriProjectId = $p->pivot->id)
+        <div
+            class="flex flex-col gap-4 px-6 py-6 mb-6 mt-6 border border-[#385A87] rounded-2xl">
 
-    @foreach($project as $p)
-        <div class="flex flex-col gap-4 px-6 py-6 mb-6 mt-6 border  border-[#385A87] rounded-2xl">
-            <div class="flex flex-col gap-4 ">
-                <div class="flex justify-between">
-                    <span class="text-xl font-bold">{{ $p->name_project }}</span>
-                    <a class="font-bold"
-                       href="{{ $p->link }}"
-                       target="_blank">
-                        Lien cahier des charges : {{ $p->link }}
-                    </a>
-                </div>
-                <span class="text-xl font-light">{{ $p->description }}</span>
-                <span>Lien du site</span>
-                <div class="rounded-lg p-6 border border-[#E6EAF0] bg-[#F9FAFC] text-black">
-                    <span> {{$form->projects[$p->id]['link_website'] ?? ''}}</span>
-                </div>
-                <span>Lien du github</span>
-                <div class="rounded-lg p-6 border border-[#E6EAF0] bg-[#F9FAFC] text-black">
-                    <span> {{$form->projects[$p->id]['link_github'] ?? ''}}</span>
-                </div>
-
-                <x-form.input model=""
-                              name="" label="Commentaire pour le {{$p->name_project}}" type="text"
-                ></x-form.input>
-                <x-form.input model=""
-                              name="" label="Note sur 20 pour le {{$p->name_project}}" type="text"
-                ></x-form.input>
+            <div class="flex flex-row gap-4">
+                <input class="w-[24px]"
+                       wire:model="form.projects.{{ $jiriProjectId }}.selected"
+                       type="checkbox">
+                <span class="text-xl font-bold">{{ $p->name_project }}</span> - <a href="{{$p->link}}">Lien du
+                    cahier des charges {{$p->link}}</a>
             </div>
+
+            <x-form.input model="form.projects.{{ $jiriProjectId }}.link_website"
+                          name="website-{{ $jiriProjectId }}"
+                          label="Lien du site" type="text"
+                          placeHolder="https://site-client.com"></x-form.input>
+
+            <x-form.input model="form.projects.{{ $jiriProjectId }}.link_github"
+                          name="github-{{ $jiriProjectId }}"
+                          label="Lien du github" type="text"
+                          placeHolder="https://github.com/site-client"></x-form.input>
+
+            <x-form.input model="form.projects.{{ $jiriProjectId }}.comment"
+                          name="comment-{{ $jiriProjectId }}"
+                          label="Commentaire pour le {{ $p->name_project }}"
+                          type="text"></x-form.input>
+
+            <x-form.input model="form.projects.{{ $jiriProjectId }}.note"
+                          name="note-{{ $jiriProjectId }}"
+                          label="Note sur 20 pour le {{ $p->name_project }}"
+                          type="number"></x-form.input>
         </div>
-    @endforeach
+    @empty
+        <p class="mt-6 text-gray-500">Aucun projet n'est associé à {{ $student->name }} pour ce jiri.</p>
+    @endforelse
 </div>

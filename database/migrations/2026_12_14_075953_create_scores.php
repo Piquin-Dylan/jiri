@@ -9,8 +9,8 @@ return new class extends Migration {
     {
         Schema::create('scores', function (Blueprint $table) {
             $table->uuid('id');
-            $table->foreignUuid('contact_jiri_uuid');
-            $table->foreignUuid('contact_project_uuid');
+            $table->foreignUuid('evaluator_id')->constrained('contact_jiri','id');
+            $table->foreignUuid('contact_project_id')->constrained('contact_project','id');
             $table->decimal('score');
             $table->string('comment')->nullable();
             $table->timestamps();
