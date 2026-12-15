@@ -108,7 +108,11 @@ new #[Title('Jiri-edit')] class extends Component {
 ?>
 
 <div>
-    <div class="flex  mr-4 mt-6 mb-8">
+    <x-fil-dariane :items="[
+        ['name' => 'Jiris', 'link' => route('jiri')],
+        ['name' => $jiri->name_project],
+    ]"/>
+        <div class="flex  mr-4 mt-6 mb-8">
         <dvi class="flex flex-col gap-2 justify-center">
             <h2 class="title">{{ $jiri->name_project }}</h2>
             <span

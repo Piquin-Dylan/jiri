@@ -40,6 +40,11 @@ new class extends Component {
 ?>
 
 <div>
+    <x-fil-dariane :items="[
+        ['name' => 'Jiris', 'link' => route('jiri')],
+        ['name' => $jiri->name_project, 'link' => route('jiri-edit', $jiri->id)],
+        ['name' => $student->name],
+    ]"/>
     <div class="flex flex-col mr-4 mb-8">
         <h2 class="title">{{ $jiri->name_project }}</h2>
         <span
