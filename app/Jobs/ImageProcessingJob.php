@@ -13,17 +13,23 @@ class ImageProcessingJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public int $tries = 3;
 
-    public function __construct(private string $path)
-    {
-    }
+    public int $timeout = 120;
+
+    public function __construct(private string $path) {}
 
     public function handle(): void
     {
-        Image::fromStorage($this->path, 'public')
-            ->cover(config('images.sizes.400.w'), config('images.sizes.400.h'))
-            ->toWebp()
-            ->quality(80)
-            ->storePublicly('photos', 'public');
+        $name = pathinfo($this->path, PATHINFO_FILENAME);
+        $base = Image::fromStorage($this->path, 'public')->orient();
+
+        foreach (config('images.sizes') as $s) {
+            $base
+                ->cover($s['w'], $s['h'])
+                ->toWebp()
+                ->quality((int) $s['quality'])
+                ->storeAs(rtrim($s['path'], '/'), "{$name}.webp", 'public');
+        }
     }
 }

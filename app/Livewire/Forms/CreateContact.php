@@ -8,6 +8,7 @@ use App\Models\Jiri;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Form;
 
 class CreateContact extends Form
@@ -23,7 +24,7 @@ class CreateContact extends Form
     public $email = '';
 
     #[Validate('required|image|max:2048|mimes:jpeg,png,webp')]
-    public $photo = '';
+    public ?TemporaryUploadedFile $photo = null;
 
     public $role = '';
 
