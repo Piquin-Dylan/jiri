@@ -74,6 +74,7 @@ new #[Title('Jiri-edit')] class extends Component {
             href="{{ route('student_evaluation', ['jiri' => $jiri->id, 'student' => $c->id,'token' => $this->token ]) }}"
             role="{{ $c->pivot->role }}"
             name="{{ $c->name }}"
-            email="{{ $c->email }}"/>
+            email="{{ $c->email }}"
+        />
     @endforeach
 </div>
