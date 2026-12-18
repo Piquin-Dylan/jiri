@@ -3,13 +3,14 @@
     'email',
     'href' => null,
     'delete'=>null,
-    'role'=>null
+    'role'=>null,
+    'photo'=>null,
 ])
 
 <div class="flex justify-between p-4">
 
     <div class="flex gap-3 mb-6">
-        <span class="m-auto">JD</span>
+        <img class="m-auto w-16 h-16 rounded-full" alt="" src="{{$photo}}">
 
         <div class="grid gap-1">
             @if ($href && $role === 'Evaluated')

@@ -2,9 +2,11 @@
 
 namespace App\Livewire\Forms;
 
+use App\Jobs\ImageProcessingJob;
 use App\Models\Contact;
 use App\Models\Jiri;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -20,7 +22,7 @@ class CreateContact extends Form
     #[Validate('required|email')]
     public $email = '';
 
-    #[Validate('required')]
+    #[Validate('required|image|max:2048|mimes:jpeg,png,webp')]
     public $photo = '';
 
     public $role = '';
@@ -31,12 +33,16 @@ class CreateContact extends Form
 
         $user = Auth::user()->getAuthIdentifier();
 
+        $path = Storage::disk('public')->putFile('photos', $this->photo);
+
+
         $contact = Contact::create([
             'name' => $this->name,
             'email' => $this->email,
-            'photo' => $this->photo,
+            'photo' => $path,
             'user_id' => $user,
         ]);
+        ImageProcessingJob::dispatch($path);
 
         if ($this->jiri !== null) {
             $this->jiri->contacts()->syncWithoutDetaching([

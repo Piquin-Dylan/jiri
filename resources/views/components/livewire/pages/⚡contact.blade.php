@@ -66,7 +66,8 @@ new class extends Component {
 
     @foreach($this->contacts as $contact)
         <x-contact-card delete="deleteContact('{{$contact->id}}')" name="{{$contact->name}}"
-                        email="{{$contact->email}}"></x-contact-card>
+                        email="{{$contact->email}}"
+                        photo="{{\Illuminate\Support\Facades\Storage::url($contact->photo)}}"></x-contact-card>
     @endforeach
 
 
