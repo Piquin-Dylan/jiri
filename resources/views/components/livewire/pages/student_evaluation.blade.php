@@ -40,12 +40,21 @@ new class extends Component {
                 'selected' => $saved !== null,
                 'link_website' => $saved?->link_website,
                 'link_github' => $saved?->link_github,
-                'note' => null,
-                'comment' => null,
+                'note' => $saved?->score,
+                'comment' => $saved?->comment,
 
             ];
         }
 
+        /* foreach ($this->projects as $p) {
+             $jiriProjectId = $p->pivot->id;
+             $saved = $studentProjectExist->get($jiriProjectId)?->pivot;
+
+             $this->form->projects[$jiriProjectId] = [
+                 'note' => $saved?->score,
+                 'comment' => $saved?->comment,
+             ];
+         }*/
     }
 
     #[Computed]
@@ -103,7 +112,6 @@ new class extends Component {
             <div class="flex items-center bg-[#F9FAFC] rounded-xl p-4">
                 <div class="w-[100px]">
                     <input
-
                         model=""
                         name=""
                         type="number"

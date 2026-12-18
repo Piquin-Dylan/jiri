@@ -36,6 +36,12 @@ new class extends Component {
     {
         $this->form->store();
     }
+
+
+    public function saveNoteUser()
+    {
+
+    }
 };
 ?>
 

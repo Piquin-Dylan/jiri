@@ -9,8 +9,11 @@
 </head>
 <body>
 <div>
-    <h1>Salut les amis</h1>
-    <a href="{{ route('jiri-evaluator', ['token' => $token])}}">
+    <h1>Bonjour {{$contact->name}}</h1>
+    <span>Voici votre lien d'invitation pour le jiri de {{$jiri->name_project}}</span>
+    <a class="bg-[#385A87] p-4 text-white rounded-[8px] cursor-pointer hover:bg-white
+        hover:text-[#385A87] hover:border-1 hover:border-[#385A87]"
+       href="{{ route('jiri-evaluator', ['token' => $token])}}">
         Accéder au jiri
     </a>
 </div>
