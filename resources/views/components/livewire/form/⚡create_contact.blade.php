@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\ContactRole;
 use App\Livewire\Forms\CreateContact;
 use App\Models\Jiri;
 use Livewire\Component;
@@ -51,6 +50,9 @@ new class extends Component {
         @endif
 
         <x-form.input label="Photo" name="photo" type="file" model="form.photo"></x-form.input>
+        @if($this->form->photo)
+            <img src="{{$this->form->photo->temporaryUrl()}}" alt="pas dispos" class="w-52 h-52">
+        @endif
 
         <div class="grid mt-4">
             <x-button name="Créer le Contact"></x-button>
