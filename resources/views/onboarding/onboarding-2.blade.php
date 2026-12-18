@@ -25,7 +25,7 @@
         </p>
         <a
             href="{{route('onboarding-3')}}"
-            wire:navigate
+            wire:navigate.hover
             type="button"
             class=" cursor-pointer inline-flex items-center justify-center gap-3 rounded-xl bg-[#4a5a87] px-8 py-4 text-lg font-semibold text-white transition hover:bg-[#3f4e78] focus:outline-none focus:ring-2 focus:ring-[#4a5a87] focus:ring-offset-2">
             Suivant

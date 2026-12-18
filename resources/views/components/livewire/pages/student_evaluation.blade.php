@@ -14,6 +14,8 @@ new class extends Component {
     public $student;
     public $project;
 
+    public $token;
+
     public $evaluator;
 
     public $contact;
@@ -24,6 +26,8 @@ new class extends Component {
         $this->jiri = Jiri::findOrFail($jiri);
         $this->student = Contact::findOrFail($student);
         $this->form->contact = $this->student;
+
+        $this->token = $token;
 
         $this->evaluator = \Illuminate\Support\Facades\DB::table('contact_jiri')->where('token', $token)->value('id');
         $studentProjectExist = $this->student->jiriProjects->keyBy('id');
@@ -75,6 +79,10 @@ new class extends Component {
 ?>
 
 <div>
+    <x-fil-dariane :items="[
+        ['name' => 'Listes des élèves', 'link' => route('jiri-evaluator', $token)],
+        ['name' => $student->name],
+    ]"/>
     <div class="flex flex-col mr-4 mb-8">
         <h2 class="title">{{ $jiri->name_project }}</h2>
         <span
@@ -95,6 +103,7 @@ new class extends Component {
             <div class="flex items-center bg-[#F9FAFC] rounded-xl p-4">
                 <div class="w-[100px]">
                     <input
+
                         model=""
                         name=""
                         type="number"
@@ -153,4 +162,4 @@ new class extends Component {
 
     </form>
 </div>
- 
+

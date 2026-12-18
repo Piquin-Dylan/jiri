@@ -26,6 +26,10 @@ new #[Title('Jiri-edit')] class extends Component {
                 $query->where('contact_jiri.token', $token);
             })->firstOrFail();
         }
+        $this->evaluator = $this->jiri->evaluators()
+            ->wherePivot('token', $token)
+            ->value('contacts.name');
+
     }
 
 
@@ -42,10 +46,18 @@ new #[Title('Jiri-edit')] class extends Component {
 
 
 <div>
-    <div class="flex justify-between mr-4 mb-8">
+    <div class="flex flex-col gap-2 mr-4 mb-8">
         <h2 class="title">{{ $jiri->name_project }}</h2>
-        <span class="title">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
+        <div class="flex flex-row gap-2 text-xl font-light">
+    <span class="flex items-center gap-2">
+        {{ \Carbon\Carbon::parse($jiri->date_jiri)->translatedFormat('l d F Y') }}
+    </span>
+            <span class="flex items-center gap-2">{{ $jiri->hours_start }} – {{ $jiri->hours_end }}</span>
+        </div>
     </div>
+
+
+    <span class="title py-4">Bonjour {{$this->evaluator}}</span>
 
     <x-search-bar wire:model.live="search_contact" placeHolder="Rechercher un participant"/>
 

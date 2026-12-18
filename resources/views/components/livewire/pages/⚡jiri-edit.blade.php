@@ -103,6 +103,10 @@ new #[Title('Jiri-edit')] class extends Component {
             Mail::to($evaluator->email)
                 ->send(new \App\Mail\EvaluatorsEmail($evaluator, $jiri, $token));
         }
+
+        $this->dispatch('close-start');
+        $this->dispatch('toast', message: 'Les emails ont bien été envoyés aux évaluateurs.');
+
     }
 };
 ?>
@@ -112,11 +116,17 @@ new #[Title('Jiri-edit')] class extends Component {
         ['name' => 'Jiris', 'link' => route('jiri')],
         ['name' => $jiri->name_project],
     ]"/>
-        <div class="flex  mr-4 mt-6 mb-8">
+
+    <x-toast></x-toast>
+    <div class="flex  mr-4 mt-6 mb-8">
         <dvi class="flex flex-col gap-2 justify-center">
             <h2 class="title">{{ $jiri->name_project }}</h2>
-            <span
-                class="text-xl font-light flex items-center">{{ $jiri->date_jiri }} - {{ $jiri->hours_start }} - {{ $jiri->hours_end }}</span>
+            <div class="flex flex-row gap-2 text-xl font-light">
+        <span class="flex items-center gap-2">
+        {{ \Carbon\Carbon::parse($jiri->date_jiri)->translatedFormat('l d F Y') }}
+        </span>
+                <span class="flex items-center gap-2">{{ $jiri->hours_start }} – {{ $jiri->hours_end }}</span>
+            </div>
         </dvi>
         <x-modal name="start">
             <div class="mt-8 mb-6 ml-4">

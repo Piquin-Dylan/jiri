@@ -42,9 +42,9 @@ new class extends Component {
     {
         $this->form->store();
 
-
         $this->dispatch('close-contact');
         $this->dispatch('data-added');
+        $this->dispatch('toast', message: 'Les participants ont été ajouter avec succès');
 
 
     }
