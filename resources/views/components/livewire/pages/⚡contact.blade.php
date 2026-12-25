@@ -3,9 +3,11 @@
 use App\Models\Contact;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 new class extends Component {
 
+    use WithPagination;
 
     public $query = "";
 
@@ -19,14 +21,16 @@ new class extends Component {
     {
 
         return Contact::where('user_id', Auth::id())
-            ->when($this->query, fn($q) => $q->where('contacts.name', 'like', "%{$this->query}%"))->paginate(10);
+            ->when($this->query, fn($q) => $q->where('contacts.name', 'like', "%{$this->query}%"))->paginate(5);
 
 
     }
 
     public function deleteContact($contactId): void
     {
-        Contact::where('id', $contactId)->delete();
+        $contact = Contact::where('user_id', Auth::id())->findOrFail($contactId);
+
+        $contact->delete();
     }
 
 
@@ -71,6 +75,6 @@ new class extends Component {
     @endforeach
 
 
-    {{ $this->contacts->links() }}
+    {{ $this->contacts->links('pagination') }}
 
 </div>

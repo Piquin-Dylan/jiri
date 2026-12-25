@@ -89,8 +89,6 @@ new #[Title('Jiri-edit')] class extends Component {
 
     public function sentMail(): void
     {
-
-
         $jiri = $this->jiri;
 
         foreach ($this->evaluators as $evaluator) {
@@ -106,7 +104,6 @@ new #[Title('Jiri-edit')] class extends Component {
 
         $this->dispatch('close-start');
         $this->dispatch('toast', message: 'Les emails ont bien été envoyés aux évaluateurs.');
-
     }
 };
 ?>
