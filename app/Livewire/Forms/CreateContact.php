@@ -20,7 +20,7 @@ class CreateContact extends Form
     #[Validate('required')]
     public $name = '';
 
-    #[Validate('required|email')]
+    #[Validate('required|email|unique:contacts,email')]
     public $email = '';
 
     #[Validate('required|image|max:2048|mimes:jpeg,png,webp')]
